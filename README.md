@@ -82,13 +82,17 @@ statcalc/
 ├── LICENSE             # MIT
 └── .gitignore
 Building and running
-bash
+
+```bash
 git clone https://github.com/<your-username>/statcalc.git
 cd statcalc
 make
-./statcalc
+./statcalc 2 4 4 4 5 5 7 9
+echo "2 4 4 4 5 5 7 9" | ./statcalc
+./statcalc --file data.csv --column 2 --json
+```
 
-Requires: gcc (or any C99 compiler) and make.
+Requires: gcc (or any C99 compiler), make, and the standard C library.
 
 Quality and accuracy
 
