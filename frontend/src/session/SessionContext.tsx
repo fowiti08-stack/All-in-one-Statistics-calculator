@@ -19,12 +19,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
-    getCurrentUser().then((next) => {
-      if (!cancelled) {
-        setUser(next)
-        setReady(true)
-      }
-    })
+    getCurrentUser()
+      .then((next) => {
+        if (!cancelled) {
+          setUser(next)
+          setReady(true)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setUser(null)
+          setReady(true)
+        }
+      })
     return () => {
       cancelled = true
     }

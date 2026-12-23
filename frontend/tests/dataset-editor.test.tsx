@@ -91,4 +91,10 @@ describe('dataset editor', () => {
     expect(parsed.values).toEqual([2, 4, 4, 5])
     expect(parsed.errors).toEqual([])
   })
+
+  it('accepts signed and decimal tokens and rejects malformed numbers', () => {
+    const parsed = parseDatasetText('+2 -0.25 1. .5 1.2.3 score')
+    expect(parsed.values).toEqual([2, -0.25, 1, 0.5])
+    expect(parsed.errors.map((error) => error.token)).toEqual(['1.2.3', 'score'])
+  })
 })

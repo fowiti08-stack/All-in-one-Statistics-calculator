@@ -1,4 +1,4 @@
-const NUMBER_TOKEN = /^[+-]?(?:\d+\.?\d*|\.\d+)$/
+const NUMBER_TOKEN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/
 
 export type DatasetParseError = {
   index: number
