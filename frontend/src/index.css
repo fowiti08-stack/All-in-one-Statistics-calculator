@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --color-navy-950: #060d1a;
+  --color-navy-900: #0a1628;
+  --color-navy-800: #10203a;
+  --color-navy-700: #173056;
+  --color-navy-600: #21406f;
+  --color-electric-300: #8ec0ff;
+  --color-electric-400: #5aa0ff;
+  --color-electric-500: #2f7dff;
+  --color-electric-600: #1d64e6;
+  --color-mist-50: #f4f7fb;
+  --color-mist-100: #e8eef8;
+  --color-mist-300: #c3d0e4;
+  --color-mist-500: #8ea0bb;
+  --color-danger: #ff8b8b;
+  --color-warn: #ffd089;
+}
+
 html,
 body,
 #root {
@@ -8,4 +27,39 @@ body,
 
 body {
   margin: 0;
+  background: var(--color-navy-950);
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  border-radius: 0.5rem;
+  background: var(--color-electric-500);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }

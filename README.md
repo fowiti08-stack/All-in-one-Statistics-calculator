@@ -2,16 +2,18 @@
 
 Educational statistics software from The Techies. Slogan: Explore. Build. Innovate.
 
-**Status:** Phase 1 repository setup only. The web application is not built yet.
+**Status:** Phase 2 frontend shell. The dashboard, navigation, account screens, and local dataset editor are present. Official calculations and working local accounts are not available yet.
 
 License: **GPL-3.0**. See `LICENSE`.
 
 ## What exists now
 
-- `legacy/statcalc/`: the original StatCalc C command-line tool, frozen. It still builds and its known-answer tests still run. Behaviour was not changed when the files moved.
-- `frontend/`: a React, TypeScript, Vite, and Tailwind CSS skeleton. It shows a setup notice. It does not calculate statistics, sign users in, or show a dashboard.
-- `backend/`: a FastAPI and SQLite skeleton. The only API route is `GET /api/v1/health`.
-- Calculation modules, local accounts, charts, datasets, history, and reports are not implemented.
+- `legacy/statcalc/`: the original StatCalc C command-line tool, frozen. It still builds and its known-answer tests still run.
+- `frontend/`: React, TypeScript, Vite, and Tailwind CSS app shell with the planned navigation, dark navy and electric blue theme, sign-in, registration, and recovery screens, a dashboard, and a local dataset editor.
+- `backend/`: FastAPI and SQLite skeleton. The only API route is `GET /api/v1/health`.
+- Account screens call the planned auth routes and report that local accounts are not available yet. They do not create or sign in to an account.
+- The dataset editor accepts, pastes, edits, and removes numbers on the current screen. It does not compute official statistics in the browser.
+- Calculation modules, working accounts, saved datasets, history, charts, and reports are not implemented.
 
 ## Legacy CLI
 
@@ -25,9 +27,7 @@ make legacy-test
 
 The legacy program reads numbers from arguments, standard input, or one CSV column. It prints sample size, minimum, maximum, mean, median, Q1, Q3, range, IQR, population and sample variance and standard deviation, and mean absolute deviation. `--steps` is accepted and reports that formulas are not implemented.
 
-## Web skeletons
-
-These commands install the pinned dependencies and run the setup checks. They do not start the finished product, because that product is not built yet.
+## Local web app
 
 Backend, Python 3.12:
 
@@ -55,8 +55,8 @@ npm test
 npm run dev
 ```
 
-The Vite dev server proxies `/api` to `http://127.0.0.1:8000`.
+The Vite dev server proxies `/api` to `http://127.0.0.1:8000`. Open `http://127.0.0.1:5173`.
 
 ## Target machine
 
-The planned web app is meant to run locally on Windows 10 with 8 GB RAM. That runtime has not been verified. Accounts, calculation modules, and the dashboard belong to later phases.
+The planned web app is meant to run locally on Windows 10 with 8 GB RAM. That runtime has not been verified. Working accounts and calculation modules belong to later phases.

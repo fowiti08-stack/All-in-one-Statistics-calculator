@@ -1,0 +1,101 @@
+import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { recoverAccount } from '../../api/auth'
+import { Button } from '../../components/Button'
+import { Card } from '../../components/Card'
+import { Field } from '../../components/Field'
+import { StatusNotice } from '../../components/StatusNotice'
+import { ACCOUNTS_UNAVAILABLE } from '../../copy'
+import { accountRequestMessage } from './accountStatus'
+import { validatePassword, validateRecoveryCode, validateUsername } from './authValidation'
+
+export function RecoverPage() {
+  const [username, setUsername] = useState('')
+  const [recoveryCode, setRecoveryCode] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [usernameError, setUsernameError] = useState<string>()
+  const [codeError, setCodeError] = useState<string>()
+  const [passwordError, setPasswordError] = useState<string>()
+  const [formMessage, setFormMessage] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const nextUsernameError = validateUsername(username)
+    const nextCodeError = validateRecoveryCode(recoveryCode)
+    const nextPasswordError = validatePassword(newPassword, 'new password')
+    setUsernameError(nextUsernameError)
+    setCodeError(nextCodeError)
+    setPasswordError(nextPasswordError)
+    setFormMessage(null)
+    if (nextUsernameError || nextCodeError || nextPasswordError) {
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      await recoverAccount(username.trim(), recoveryCode.trim(), newPassword)
+      setFormMessage(
+        'The local API accepted a recovery request. This Phase 2 screen still does not change a stored password.',
+      )
+    } catch (error) {
+      const message = accountRequestMessage(error)
+      setFormMessage(message === ACCOUNTS_UNAVAILABLE ? 'Recovery could not continue.' : message)
+    } finally {
+      setNewPassword('')
+      setRecoveryCode('')
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="mx-auto grid max-w-xl gap-4">
+      <h1 className="text-3xl font-semibold text-white">Recover account</h1>
+      <StatusNotice tone="warning">{ACCOUNTS_UNAVAILABLE}</StatusNotice>
+      <p className="text-sm text-mist-300">
+        Recovery uses the username and the one-time code shown at registration. There is no email
+        recovery.
+      </p>
+      <Card>
+        <form className="grid gap-4" onSubmit={onSubmit} noValidate>
+          <Field
+            label="Username"
+            name="username"
+            autoComplete="username"
+            value={username}
+            error={usernameError}
+            onChange={(event) => setUsername(event.target.value)}
+          />
+          <Field
+            label="Recovery code"
+            name="recovery-code"
+            autoComplete="off"
+            value={recoveryCode}
+            error={codeError}
+            onChange={(event) => setRecoveryCode(event.target.value)}
+          />
+          <Field
+            label="New password"
+            name="new-password"
+            type="password"
+            autoComplete="new-password"
+            value={newPassword}
+            error={passwordError}
+            onChange={(event) => setNewPassword(event.target.value)}
+          />
+          {formMessage ? <StatusNotice tone="error">{formMessage}</StatusNotice> : null}
+          <Button type="submit" disabled={submitting}>
+            {submitting ? 'Checking…' : 'Recover account'}
+          </Button>
+        </form>
+      </Card>
+      <p className="text-sm text-mist-300">
+        Remembered the password?{' '}
+        <Link to="/sign-in" className="text-electric-300 hover:underline">
+          Sign in
+        </Link>
+        .
+      </p>
+    </div>
+  )
+}

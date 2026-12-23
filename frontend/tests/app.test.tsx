@@ -1,15 +1,51 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import App from '../src/App'
+import { MAIN_NAV } from '../src/nav'
+import { mockApi, renderApp } from './helpers'
 
-describe('setup shell', () => {
-  it('states that the web application is not built yet', () => {
-    render(<App />)
+describe('app shell', () => {
+  it('shows the product name, planned navigation, and dashboard placeholders', async () => {
+    mockApi()
+    renderApp('/')
+
+    expect(screen.getByRole('heading', { name: 'The Techies Stats Calc' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
+      'href',
+      '#main-content',
+    )
+
+    const mainNav = screen.getByRole('navigation', { name: 'Main' })
+    for (const item of MAIN_NAV) {
+      expect(mainNav).toHaveTextContent(item.label)
+    }
+
+    expect(screen.getByRole('link', { name: 'Sign in' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Welcome to The Techies Stats Calc' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Quick dataset input' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Saved datasets' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Recent calculations' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Learning resources' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Modules' })).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'The Techies Stats Calc' }),
+      screen.getByText(/Official statistics are calculated by the server in a later phase/),
     ).toBeInTheDocument()
-    expect(
-      screen.getByText('Phase 1 setup is in place. The web application is not built yet.'),
-    ).toBeInTheDocument()
+    expect(screen.queryByText(/mean\s*[:=]/i)).not.toBeInTheDocument()
+  })
+
+  it('opens a planned destination from the main navigation', async () => {
+    mockApi()
+    renderApp('/descriptive')
+
+    expect(screen.getByRole('heading', { name: 'Descriptive Statistics' })).toBeInTheDocument()
+    expect(screen.getByText(/does not compute official statistics in the browser/)).toBeInTheDocument()
+  })
+
+  it('asks signed-out users to sign in before personal pages', () => {
+    mockApi()
+    renderApp('/datasets')
+
+    expect(screen.getByRole('heading', { name: 'My Datasets' })).toBeInTheDocument()
+    expect(screen.getByText(/Saved datasets require sign-in/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open the sign-in screen' })).toBeInTheDocument()
   })
 })
