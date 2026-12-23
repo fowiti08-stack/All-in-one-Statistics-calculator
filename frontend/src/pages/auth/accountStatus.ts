@@ -5,7 +5,7 @@ export function accountRequestMessage(error: unknown): string {
   if (error instanceof ApiError && error.status === 0) {
     return SERVER_UNREACHABLE
   }
-  if (error instanceof ApiError && (error.status === 404 || error.status === 405)) {
+  if (error instanceof ApiError && (error.status === 404 || error.status === 405 || error.status >= 500)) {
     return ACCOUNTS_UNAVAILABLE
   }
   if (error instanceof ApiError && error.message) {

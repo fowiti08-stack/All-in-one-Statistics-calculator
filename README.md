@@ -2,18 +2,18 @@
 
 Educational statistics software from The Techies. Slogan: Explore. Build. Innovate.
 
-**Status:** Phase 2 frontend shell. The dashboard, navigation, account screens, and local dataset editor are present. Official calculations and working local accounts are not available yet.
+**Status:** Local accounts and the Phase 2 shell are in place. Official calculations are not available yet.
 
 License: **GPL-3.0**. See `LICENSE`.
 
 ## What exists now
 
 - `legacy/statcalc/`: the original StatCalc C command-line tool, frozen. It still builds and its known-answer tests still run.
-- `frontend/`: React, TypeScript, Vite, and Tailwind CSS app shell with the planned navigation, dark navy and electric blue theme, sign-in, registration, and recovery screens, a dashboard, and a local dataset editor.
-- `backend/`: FastAPI and SQLite skeleton. The only API route is `GET /api/v1/health`.
-- Account screens call the planned auth routes and report that local accounts are not available yet. They do not create or sign in to an account.
-- The dataset editor accepts, pastes, edits, and removes numbers on the current screen. It does not compute official statistics in the browser.
-- Calculation modules, working accounts, saved datasets, history, charts, and reports are not implemented.
+- `frontend/`: React, TypeScript, Vite, and Tailwind CSS app shell with the planned navigation, dark navy and electric blue theme, working sign-in, registration, and recovery screens, a dashboard, and a local dataset editor.
+- `backend/`: FastAPI and SQLite. Routes include `GET /api/v1/health` and local account routes for register, sign-in, logout, current user, and one-time recovery.
+- Passwords and recovery codes are stored only as Argon2id hashes. The recovery code is shown once at registration.
+- The dataset editor accepts, pastes, edits, and removes numbers on the current screen. Scratch editing works while signed out. It does not compute official statistics in the browser.
+- Saving datasets still requires sign-in. Dataset storage, calculation modules, history, charts, and reports are not implemented.
 
 ## Legacy CLI
 
@@ -59,4 +59,4 @@ The Vite dev server proxies `/api` to `http://127.0.0.1:8000`. Open `http://127.
 
 ## Target machine
 
-The planned web app is meant to run locally on Windows 10 with 8 GB RAM. That runtime has not been verified. Working accounts and calculation modules belong to later phases.
+The planned web app is meant to run locally on Windows 10 with 8 GB RAM. That runtime has not been verified. Calculation modules belong to later phases.

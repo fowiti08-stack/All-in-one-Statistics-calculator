@@ -1,15 +1,17 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { signIn } from '../../api/auth'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
 import { StatusNotice } from '../../components/StatusNotice'
-import { ACCOUNTS_UNAVAILABLE } from '../../copy'
+import { useSession } from '../../session/useSession'
 import { accountRequestMessage } from './accountStatus'
 import { validatePassword, validateUsername } from './authValidation'
 
 export function SignInPage() {
+  const navigate = useNavigate()
+  const { setUser } = useSession()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [usernameError, setUsernameError] = useState<string>()
@@ -30,13 +32,15 @@ export function SignInPage() {
 
     setSubmitting(true)
     try {
-      await signIn(username.trim(), password)
-      setFormMessage(
-        'The local API accepted a sign-in request. This Phase 2 screen still does not open saved datasets or history.',
-      )
+      const result = await signIn(username.trim(), password)
+      if (!result.user) {
+        setFormMessage('Sign-in did not return an account. You are not signed in.')
+        return
+      }
+      setUser(result.user)
+      navigate('/')
     } catch (error) {
-      const message = accountRequestMessage(error)
-      setFormMessage(message === ACCOUNTS_UNAVAILABLE ? 'Sign-in could not continue.' : message)
+      setFormMessage(accountRequestMessage(error))
     } finally {
       setPassword('')
       setSubmitting(false)
@@ -46,7 +50,6 @@ export function SignInPage() {
   return (
     <div className="mx-auto grid max-w-xl gap-4">
       <h1 className="text-3xl font-semibold text-white">Sign in</h1>
-      <StatusNotice tone="warning">{ACCOUNTS_UNAVAILABLE}</StatusNotice>
       <Card>
         <form className="grid gap-4" onSubmit={onSubmit} noValidate>
           <Field
@@ -68,7 +71,7 @@ export function SignInPage() {
           />
           {formMessage ? <StatusNotice tone="error">{formMessage}</StatusNotice> : null}
           <Button type="submit" disabled={submitting}>
-            {submitting ? 'Checking…' : 'Sign in'}
+            {submitting ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
       </Card>

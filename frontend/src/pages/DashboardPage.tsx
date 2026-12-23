@@ -12,9 +12,8 @@ export function DashboardPage() {
         <p className="text-sm uppercase tracking-wide text-electric-300">Dashboard</p>
         <h1 className="text-3xl font-semibold text-white">Welcome to The Techies Stats Calc</h1>
         <p className="max-w-3xl text-mist-300">
-          Enter a dataset, move between the planned tools, and keep account screens ready for a
-          later phase. Official results will come from the local calculation engine, not from this
-          page.
+          Enter a dataset and move between the planned tools. Scratch editing works while signed
+          out. Official results will come from the local calculation engine, not from this page.
         </p>
       </header>
 
@@ -40,8 +39,8 @@ export function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Saved datasets">
           <p className="text-sm text-mist-300">
-            Saved datasets appear here after sign-in, and only for the signed-in person. Local
-            accounts are not available yet, so this list stays empty.
+            Saved datasets appear here after sign-in, and only for the signed-in person. Dataset
+            storage is not available yet, so this list stays empty.
           </p>
         </Card>
         <Card title="Recent calculations">

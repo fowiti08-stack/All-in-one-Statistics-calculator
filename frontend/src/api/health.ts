@@ -5,6 +5,13 @@ export type HealthResponse = {
   engineVersion: string
 }
 
+let healthRequest: Promise<HealthResponse> | null = null
+
 export function getHealth(): Promise<HealthResponse> {
-  return apiRequest<HealthResponse>('/api/v1/health')
+  healthRequest ??= apiRequest<HealthResponse>('/api/v1/health')
+  return healthRequest
+}
+
+export function resetHealthCache(): void {
+  healthRequest = null
 }

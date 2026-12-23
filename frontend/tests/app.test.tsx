@@ -20,6 +20,7 @@ describe('app shell', () => {
     }
 
     expect(screen.getByRole('link', { name: 'Sign in' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Recover account' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Welcome to The Techies Stats Calc' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Quick dataset input' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Saved datasets' })).toBeInTheDocument()
@@ -36,16 +37,16 @@ describe('app shell', () => {
     mockApi()
     renderApp('/descriptive')
 
-    expect(screen.getByRole('heading', { name: 'Descriptive Statistics' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Descriptive Statistics' })).toBeInTheDocument()
     expect(screen.getByText(/does not compute official statistics in the browser/)).toBeInTheDocument()
   })
 
-  it('asks signed-out users to sign in before personal pages', () => {
+  it('asks signed-out users to sign in before personal pages', async () => {
     mockApi()
     renderApp('/datasets')
 
-    expect(screen.getByRole('heading', { name: 'My Datasets' })).toBeInTheDocument()
-    expect(screen.getByText(/Saved datasets require sign-in/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Open the sign-in screen' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'My Datasets' })).toBeInTheDocument()
+    expect(await screen.findByText(/Saved datasets require sign-in/)).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Open the sign-in screen' })).toBeInTheDocument()
   })
 })

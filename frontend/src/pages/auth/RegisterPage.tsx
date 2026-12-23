@@ -5,11 +5,13 @@ import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
 import { StatusNotice } from '../../components/StatusNotice'
-import { ACCOUNTS_UNAVAILABLE, RECOVERY_CODE_ONCE } from '../../copy'
+import { RECOVERY_CODE_ONCE } from '../../copy'
+import { useSession } from '../../session/useSession'
 import { accountRequestMessage } from './accountStatus'
 import { validatePassword, validateUsername } from './authValidation'
 
 export function RegisterPage() {
+  const { setUser } = useSession()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [usernameError, setUsernameError] = useState<string>()
@@ -32,14 +34,14 @@ export function RegisterPage() {
     setSubmitting(true)
     try {
       const result = await registerAccount(username.trim(), password)
-      if (!result.recoveryCode) {
+      if (!result.recoveryCode || !result.user) {
         setFormMessage('Registration did not return a recovery code. The account was not confirmed.')
         return
       }
+      setUser(result.user)
       setRecoveryCode(result.recoveryCode)
     } catch (error) {
-      const message = accountRequestMessage(error)
-      setFormMessage(message === ACCOUNTS_UNAVAILABLE ? 'Registration could not continue.' : message)
+      setFormMessage(accountRequestMessage(error))
     } finally {
       setPassword('')
       setSubmitting(false)
@@ -60,8 +62,8 @@ export function RegisterPage() {
             This page will not show the code again after you leave.
           </p>
         </Card>
-        <Link to="/sign-in" className="text-electric-300 hover:underline">
-          Continue to sign in
+        <Link to="/" className="text-electric-300 hover:underline">
+          Continue to the dashboard
         </Link>
       </div>
     )
@@ -70,9 +72,8 @@ export function RegisterPage() {
   return (
     <div className="mx-auto grid max-w-xl gap-4">
       <h1 className="text-3xl font-semibold text-white">Register</h1>
-      <StatusNotice tone="warning">{ACCOUNTS_UNAVAILABLE}</StatusNotice>
       <p className="text-sm text-mist-300">
-        After a later phase enables local accounts, registration will show a one-time recovery code.
+        Registration creates a local account on this computer and shows a one-time recovery code.
         Keep that code. It is not stored in readable form and it is not emailed. If you lose both the
         password and the code, the account cannot be recovered.
       </p>
@@ -98,7 +99,7 @@ export function RegisterPage() {
           />
           {formMessage ? <StatusNotice tone="error">{formMessage}</StatusNotice> : null}
           <Button type="submit" disabled={submitting}>
-            {submitting ? 'Checking…' : 'Register'}
+            {submitting ? 'Creating account…' : 'Register'}
           </Button>
         </form>
       </Card>

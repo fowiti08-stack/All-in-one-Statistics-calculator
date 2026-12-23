@@ -15,9 +15,8 @@ export function AboutPage() {
       </Card>
       <Card title="Current phase">
         <p className="text-mist-300">
-          Phase 2 includes the app shell, navigation, theme, account screens, dashboard
-          placeholders, and local dataset editing. Official calculations, working accounts, saved
-          datasets, history, charts, and reports are not available yet.
+          The app shell, local accounts, and dataset editing are in place. Official calculations,
+          saved datasets, history, charts, and reports are not available yet.
         </p>
       </Card>
       <Card title="Legacy command-line tool">

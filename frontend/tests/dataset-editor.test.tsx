@@ -3,11 +3,16 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { DatasetEditor } from '../src/features/dataset/DatasetEditor'
 import { parseDatasetText } from '../src/features/dataset/parseDataset'
+import { SessionProvider } from '../src/session/SessionContext'
+import { mockApi } from './helpers'
 
 function renderEditor() {
+  mockApi()
   return render(
     <MemoryRouter>
-      <DatasetEditor />
+      <SessionProvider>
+        <DatasetEditor />
+      </SessionProvider>
     </MemoryRouter>,
   )
 }

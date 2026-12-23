@@ -2,7 +2,8 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { StatusNotice } from '../../components/StatusNotice'
-import { CALCULATION_UNAVAILABLE, SAVE_REQUIRES_SIGN_IN } from '../../copy'
+import { CALCULATION_UNAVAILABLE, SAVE_NOT_READY, SAVE_REQUIRES_SIGN_IN } from '../../copy'
+import { useSession } from '../../session/useSession'
 import { parseDatasetCells, parseDatasetText, parseNumberToken } from './parseDataset'
 
 type DatasetEditorProps = {
@@ -10,6 +11,7 @@ type DatasetEditorProps = {
 }
 
 export function DatasetEditor({ headingId }: DatasetEditorProps) {
+  const { user } = useSession()
   const addId = useId()
   const pasteId = useId()
   const [cells, setCells] = useState<string[]>([])
@@ -89,7 +91,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
     if (!validateCurrent()) {
       return
     }
-    setNotice(SAVE_REQUIRES_SIGN_IN)
+    setNotice(user ? SAVE_NOT_READY : SAVE_REQUIRES_SIGN_IN)
   }
 
   return (
@@ -227,11 +229,14 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
         ) : null}
       </div>
       <p className="text-sm text-mist-300">
-        Saving requires sign-in.{' '}
-        <Link to="/sign-in" className="text-electric-300 underline-offset-2 hover:underline">
-          Open the sign-in screen
-        </Link>
-        . Local accounts are not available yet.
+        Scratch editing stays available while signed out. Saving requires sign-in.{' '}
+        {user ? (
+          'You are signed in, but dataset storage is not available yet.'
+        ) : (
+          <Link to="/sign-in" className="text-electric-300 underline-offset-2 hover:underline">
+            Open the sign-in screen
+          </Link>
+        )}
       </p>
     </div>
   )

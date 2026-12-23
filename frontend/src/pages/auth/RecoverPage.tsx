@@ -5,7 +5,6 @@ import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
 import { StatusNotice } from '../../components/StatusNotice'
-import { ACCOUNTS_UNAVAILABLE } from '../../copy'
 import { accountRequestMessage } from './accountStatus'
 import { validatePassword, validateRecoveryCode, validateUsername } from './authValidation'
 
@@ -17,6 +16,7 @@ export function RecoverPage() {
   const [codeError, setCodeError] = useState<string>()
   const [passwordError, setPasswordError] = useState<string>()
   const [formMessage, setFormMessage] = useState<string | null>(null)
+  const [recovered, setRecovered] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -35,12 +35,9 @@ export function RecoverPage() {
     setSubmitting(true)
     try {
       await recoverAccount(username.trim(), recoveryCode.trim(), newPassword)
-      setFormMessage(
-        'The local API accepted a recovery request. This Phase 2 screen still does not change a stored password.',
-      )
+      setRecovered(true)
     } catch (error) {
-      const message = accountRequestMessage(error)
-      setFormMessage(message === ACCOUNTS_UNAVAILABLE ? 'Recovery could not continue.' : message)
+      setFormMessage(accountRequestMessage(error))
     } finally {
       setNewPassword('')
       setRecoveryCode('')
@@ -48,10 +45,23 @@ export function RecoverPage() {
     }
   }
 
+  if (recovered) {
+    return (
+      <div className="mx-auto grid max-w-xl gap-4">
+        <h1 className="text-3xl font-semibold text-white">Password updated</h1>
+        <StatusNotice>
+          The recovery code has been used and cannot be used again. Sign in with the new password.
+        </StatusNotice>
+        <Link to="/sign-in" className="text-electric-300 hover:underline">
+          Continue to sign in
+        </Link>
+      </div>
+    )
+  }
+
   return (
     <div className="mx-auto grid max-w-xl gap-4">
       <h1 className="text-3xl font-semibold text-white">Recover account</h1>
-      <StatusNotice tone="warning">{ACCOUNTS_UNAVAILABLE}</StatusNotice>
       <p className="text-sm text-mist-300">
         Recovery uses the username and the one-time code shown at registration. There is no email
         recovery.
@@ -85,7 +95,7 @@ export function RecoverPage() {
           />
           {formMessage ? <StatusNotice tone="error">{formMessage}</StatusNotice> : null}
           <Button type="submit" disabled={submitting}>
-            {submitting ? 'Checking…' : 'Recover account'}
+            {submitting ? 'Updating password…' : 'Recover account'}
           </Button>
         </form>
       </Card>
