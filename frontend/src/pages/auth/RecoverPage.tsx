@@ -4,6 +4,7 @@ import { recoverAccount } from '../../api/auth'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
+import { PageHeader } from '../../components/PageHeader'
 import { StatusNotice } from '../../components/StatusNotice'
 import { accountRequestMessage } from './accountStatus'
 import { validatePassword, validateRecoveryCode, validateUsername } from './authValidation'
@@ -48,11 +49,11 @@ export function RecoverPage() {
   if (recovered) {
     return (
       <div className="mx-auto grid max-w-xl gap-4">
-        <h1 className="text-3xl font-semibold text-white">Password updated</h1>
+        <PageHeader eyebrow="Account" title="Password updated" />
         <StatusNotice>
           The recovery code has been used and cannot be used again. Sign in with the new password.
         </StatusNotice>
-        <Link to="/sign-in" className="text-electric-300 hover:underline">
+        <Link to="/sign-in" className="text-sm font-medium text-electric-300 hover:underline">
           Continue to sign in
         </Link>
       </div>
@@ -61,11 +62,12 @@ export function RecoverPage() {
 
   return (
     <div className="mx-auto grid max-w-xl gap-4">
-      <h1 className="text-3xl font-semibold text-white">Recover account</h1>
-      <p className="text-sm text-mist-300">
-        Recovery uses the username and the one-time code shown at registration. There is no email
-        recovery.
-      </p>
+      <PageHeader eyebrow="Account" title="Recover account">
+        <p className="text-sm leading-6">
+          Recovery uses the username and the one-time code shown at registration. There is no email
+          recovery.
+        </p>
+      </PageHeader>
       <Card>
         <form className="grid gap-4" onSubmit={onSubmit} noValidate>
           <Field
@@ -99,9 +101,9 @@ export function RecoverPage() {
           </Button>
         </form>
       </Card>
-      <p className="text-sm text-mist-300">
+      <p className="text-sm leading-6 text-mist-300">
         Remembered the password?{' '}
-        <Link to="/sign-in" className="text-electric-300 hover:underline">
+        <Link to="/sign-in" className="font-medium text-electric-300 hover:underline">
           Sign in
         </Link>
         .

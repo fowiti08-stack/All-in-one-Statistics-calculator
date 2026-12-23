@@ -95,12 +95,12 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-5">
       <div>
-        <h2 id={headingId} className="text-xl font-semibold text-white">
+        <h2 id={headingId} className="text-xl font-semibold tracking-tight text-white">
           Quick dataset input
         </h2>
-        <p className="mt-2 text-sm text-mist-300">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-mist-300">
           Type, paste, edit, or remove numbers here. Values stay on this computer in the current
           screen. Official statistics are calculated by the server in a later phase, not in the
           browser.
@@ -124,7 +124,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
             onChange={(event) => setDraft(event.target.value)}
             inputMode="decimal"
             autoComplete="off"
-            className="min-h-11 w-full min-w-0 rounded-lg border border-navy-600 bg-navy-950 px-3 py-2 text-mist-50"
+            className="control"
           />
         </div>
         <div className="flex items-end">
@@ -136,7 +136,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
         <label htmlFor={pasteId} className="text-sm font-medium text-mist-100">
           Paste numbers
         </label>
-        <p className="text-sm text-mist-300">
+        <p className="text-sm leading-6 text-mist-300">
           Separate values with spaces, commas, tabs, or new lines. Negatives, decimals, and repeats
           are allowed.
         </p>
@@ -145,7 +145,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
           value={pasteText}
           onChange={(event) => setPasteText(event.target.value)}
           rows={4}
-          className="w-full min-w-0 rounded-lg border border-navy-600 bg-navy-950 px-3 py-2 text-mist-50"
+          className="control min-h-28"
         />
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => applyPaste(false)}>
@@ -158,7 +158,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
       </div>
 
       {cells.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-navy-600 px-3 py-4 text-sm text-mist-300">
+        <p className="rounded-xl border border-dashed border-navy-600 bg-navy-950/55 px-4 py-6 text-center text-sm leading-6 text-mist-300">
           No values yet. Add a number or paste a list to start a local dataset.
         </p>
       ) : (
@@ -169,7 +169,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
             return (
               <li
                 key={inputId}
-                className="grid min-w-0 gap-2 rounded-lg border border-navy-700 bg-navy-950 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+                className="grid min-w-0 gap-2 rounded-xl border border-navy-700 bg-navy-950/70 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
               >
                 <div className="grid min-w-0 gap-1">
                   <label htmlFor={inputId} className="text-sm text-mist-300">
@@ -180,9 +180,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
                     value={cell}
                     aria-invalid={invalid || undefined}
                     onChange={(event) => updateCell(index, event.target.value)}
-                    className={`min-h-11 w-full min-w-0 rounded-lg border bg-navy-900 px-3 py-2 text-mist-50 ${
-                      invalid ? 'border-danger' : 'border-navy-600'
-                    }`}
+                    className="control"
                   />
                 </div>
                 <Button
@@ -200,7 +198,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
       )}
 
       {errors.length > 0 ? (
-        <div role="alert" className="grid gap-1 rounded-lg border border-danger/40 bg-navy-800 px-3 py-2">
+        <div role="alert" className="grid gap-1 rounded-xl border border-danger/40 bg-danger/10 px-3.5 py-2.5">
           {errors.map((error) => (
             <p key={error} className="text-sm text-danger">
               {error}
@@ -228,7 +226,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
           </Button>
         ) : null}
       </div>
-      <p className="text-sm text-mist-300">
+      <p className="text-sm leading-6 text-mist-300">
         Scratch editing stays available while signed out. Saving requires sign-in.{' '}
         {user ? (
           'You are signed in, but dataset storage is not available yet.'

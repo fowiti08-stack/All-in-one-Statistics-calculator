@@ -28,9 +28,7 @@ export function Field({ label, hint, error, id, className = '', ...props }: Fiel
         id={fieldId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`min-h-11 rounded-lg border bg-navy-950 px-3 py-2 text-mist-50 transition-colors duration-150 placeholder:text-mist-500 ${
-          error ? 'border-danger' : 'border-navy-600 focus:border-electric-400'
-        } ${className}`}
+        className={`control ${className}`}
         {...props}
       />
       {error ? (

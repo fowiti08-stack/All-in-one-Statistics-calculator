@@ -4,6 +4,7 @@ import { signIn } from '../../api/auth'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
+import { PageHeader } from '../../components/PageHeader'
 import { StatusNotice } from '../../components/StatusNotice'
 import { useSession } from '../../session/useSession'
 import { accountRequestMessage } from './accountStatus'
@@ -49,7 +50,7 @@ export function SignInPage() {
 
   return (
     <div className="mx-auto grid max-w-xl gap-4">
-      <h1 className="text-3xl font-semibold text-white">Sign in</h1>
+      <PageHeader eyebrow="Account" title="Sign in" />
       <Card>
         <form className="grid gap-4" onSubmit={onSubmit} noValidate>
           <Field
@@ -75,13 +76,13 @@ export function SignInPage() {
           </Button>
         </form>
       </Card>
-      <p className="text-sm text-mist-300">
+      <p className="text-sm leading-6 text-mist-300">
         Need an account?{' '}
-        <Link to="/register" className="text-electric-300 hover:underline">
+        <Link to="/register" className="font-medium text-electric-300 hover:underline">
           Register
         </Link>
         . Forgot the password?{' '}
-        <Link to="/recover" className="text-electric-300 hover:underline">
+        <Link to="/recover" className="font-medium text-electric-300 hover:underline">
           Recover with the one-time code
         </Link>
         .
