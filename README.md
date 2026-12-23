@@ -36,6 +36,8 @@ python3 -m venv backend/.venv
 # Windows: backend\.venv\Scripts\activate
 # Linux or macOS: source backend/.venv/bin/activate
 python -m pip install -r backend/requirements-dev.txt
+# CI installs the hash-locked file instead:
+# python -m pip install --require-hashes --only-binary :all: -r backend/requirements.lock
 cd backend
 python -m pytest
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
@@ -48,6 +50,7 @@ Frontend, Node 22:
 ```bash
 cd frontend
 npm ci
+# CI uses: npm ci --ignore-scripts
 npm test
 npm run dev
 ```
