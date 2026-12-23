@@ -1,17 +1,74 @@
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import { AppShell } from './components/AppShell'
+import { DashboardPage } from './pages/DashboardPage'
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((mod) => ({ default: mod.AboutPage })))
+const GatedPage = lazy(() => import('./pages/GatedPage').then((mod) => ({ default: mod.GatedPage })))
+const ModulePlaceholderPage = lazy(() =>
+  import('./pages/ModulePlaceholderPage').then((mod) => ({ default: mod.ModulePlaceholderPage })),
+)
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((mod) => ({ default: mod.NotFoundPage })),
+)
+const RecoverPage = lazy(() =>
+  import('./pages/auth/RecoverPage').then((mod) => ({ default: mod.RecoverPage })),
+)
+const RegisterPage = lazy(() =>
+  import('./pages/auth/RegisterPage').then((mod) => ({ default: mod.RegisterPage })),
+)
+const SignInPage = lazy(() =>
+  import('./pages/auth/SignInPage').then((mod) => ({ default: mod.SignInPage })),
+)
+
 function App() {
   return (
-    <main className="min-h-screen bg-slate-950 px-6 py-16 text-slate-100">
-      <div className="mx-auto max-w-2xl rounded-lg border border-slate-700 bg-slate-900 p-8">
-        <p className="text-sm uppercase tracking-wide text-sky-400">The Techies</p>
-        <h1 className="mt-2 text-3xl font-semibold">The Techies Stats Calc</h1>
-        <p className="mt-4 text-slate-300">
-          Phase 1 setup is in place. The web application is not built yet.
-        </p>
-        <p className="mt-2 text-slate-400">
-          The legacy StatCalc command-line tool remains in legacy/statcalc.
-        </p>
-      </div>
-    </main>
+    <Suspense fallback={<p className="text-sm text-mist-300">Loading…</p>}>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/descriptive" element={<ModulePlaceholderPage />} />
+          <Route path="/grouped-data" element={<ModulePlaceholderPage />} />
+          <Route path="/probability" element={<ModulePlaceholderPage />} />
+          <Route path="/distributions" element={<ModulePlaceholderPage />} />
+          <Route path="/hypothesis-testing" element={<ModulePlaceholderPage />} />
+          <Route path="/correlation-regression" element={<ModulePlaceholderPage />} />
+          <Route path="/visualization" element={<ModulePlaceholderPage />} />
+          <Route
+            path="/datasets"
+            element={
+              <GatedPage
+                title="My Datasets"
+                description="Saved datasets require sign-in and belong only to the signed-in person."
+              />
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <GatedPage
+                title="Calculation History"
+                description="Saved calculations require sign-in and belong only to the signed-in person."
+              />
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <GatedPage
+                title="Settings"
+                description="Account settings require sign-in and belong only to the signed-in person."
+              />
+            }
+          />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/recover" element={<RecoverPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }
 
