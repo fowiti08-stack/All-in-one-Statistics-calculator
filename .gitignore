@@ -1,9 +1,23 @@
-# Build artifacts
-statcalc
-test_stats
-build/
+# Legacy C build artifacts
+legacy/statcalc/statcalc
+legacy/statcalc/test_stats
 *.o
 *.out
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Backend
+backend/.venv/
+backend/**/__pycache__/
+backend/.pytest_cache/
+*.pyc
+
+# Local SQLite
+data/*
+!data/.gitkeep
 
 # Logs
 *.log
