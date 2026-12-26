@@ -11,7 +11,7 @@ export function Card({ title, children, className = '', headingLevel = 'h2' }: C
   const Heading = headingLevel
   return (
     <section
-      className={`rounded-2xl border border-navy-600/80 bg-navy-900/90 p-5 shadow-[var(--shadow-card)] ${className}`}
+      className={`rounded-2xl border border-navy-600/70 bg-navy-900/88 p-5 shadow-[var(--shadow-card)] sm:p-6 ${className}`}
     >
       {title ? (
         <Heading className="text-lg font-semibold tracking-tight text-white">{title}</Heading>

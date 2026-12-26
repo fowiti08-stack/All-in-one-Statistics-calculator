@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Card } from '../components/Card'
+import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { MODULE_PAGES } from '../nav'
 
@@ -21,19 +22,23 @@ export function ModulePlaceholderPage() {
   }
 
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="page-enter grid max-w-3xl gap-4">
       <PageHeader eyebrow="Module" title={page.title} />
       <Card>
-        <div className="rounded-xl border border-dashed border-navy-600 bg-navy-950/50 px-4 py-5">
-          <p className="leading-6 text-mist-300">{page.summary}</p>
-          <p className="mt-3 text-sm leading-6 text-mist-300">
+        <EmptyState
+          title="Not available yet"
+          action={
+            <Link to="/" className="inline-flex text-sm font-medium text-electric-300 hover:underline">
+              Open quick dataset input
+            </Link>
+          }
+        >
+          <p>{page.summary}</p>
+          <p className="mt-3">
             You can still enter numbers on the dashboard. This page does not compute official
             statistics in the browser.
           </p>
-          <Link to="/" className="mt-4 inline-flex text-sm font-medium text-electric-300 hover:underline">
-            Open quick dataset input
-          </Link>
-        </div>
+        </EmptyState>
       </Card>
     </div>
   )

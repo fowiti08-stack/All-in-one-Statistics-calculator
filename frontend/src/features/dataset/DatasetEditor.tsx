@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button'
+import { EmptyState } from '../../components/EmptyState'
 import { StatusNotice } from '../../components/StatusNotice'
 import { CALCULATION_UNAVAILABLE, SAVE_NOT_READY, SAVE_REQUIRES_SIGN_IN } from '../../copy'
 import { useSession } from '../../session/useSession'
@@ -94,16 +95,24 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
     setNotice(user ? SAVE_NOT_READY : SAVE_REQUIRES_SIGN_IN)
   }
 
+  const valueLabel =
+    cells.length === 1 ? '1 value on this screen' : `${cells.length} values on this screen`
+
   return (
     <div className="grid gap-5">
-      <div>
-        <h2 id={headingId} className="text-xl font-semibold tracking-tight text-white">
-          Quick dataset input
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-mist-300">
-          Type, paste, edit, or remove numbers here. Values stay on this computer in the current
-          screen. Official statistics are calculated by the server in a later phase, not in the
-          browser.
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id={headingId} className="text-xl font-semibold tracking-tight text-white">
+            Quick dataset input
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-mist-300">
+            Type, paste, edit, or remove numbers here. Values stay on this computer in the current
+            screen. Official statistics are calculated by the server in a later phase, not in the
+            browser.
+          </p>
+        </div>
+        <p className="tabular rounded-full border border-navy-600 bg-navy-950 px-3 py-1 text-sm text-mist-100">
+          {valueLabel}
         </p>
       </div>
 
@@ -124,7 +133,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
             onChange={(event) => setDraft(event.target.value)}
             inputMode="decimal"
             autoComplete="off"
-            className="control"
+            className="control tabular"
           />
         </div>
         <div className="flex items-end">
@@ -145,7 +154,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
           value={pasteText}
           onChange={(event) => setPasteText(event.target.value)}
           rows={4}
-          className="control min-h-28"
+          className="control tabular min-h-28"
         />
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => applyPaste(false)}>
@@ -158,9 +167,11 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
       </div>
 
       {cells.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-navy-600 bg-navy-950/55 px-4 py-6 text-center text-sm leading-6 text-mist-300">
-          No values yet. Add a number or paste a list to start a local dataset.
-        </p>
+        <EmptyState>
+          <p className="text-center">
+            No values yet. Add a number or paste a list to start a local dataset.
+          </p>
+        </EmptyState>
       ) : (
         <ol className="grid gap-2">
           {cells.map((cell, index) => {
@@ -169,8 +180,9 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
             return (
               <li
                 key={inputId}
-                className="grid min-w-0 gap-2 rounded-xl border border-navy-700 bg-navy-950/70 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+                className="grid min-w-0 gap-2 rounded-xl border border-navy-700 bg-navy-950/70 p-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-end"
               >
+                <p className="tabular pb-2 text-sm text-mist-300 sm:pb-3">{index + 1}</p>
                 <div className="grid min-w-0 gap-1">
                   <label htmlFor={inputId} className="text-sm text-mist-300">
                     Value {index + 1}
@@ -180,7 +192,7 @@ export function DatasetEditor({ headingId }: DatasetEditorProps) {
                     value={cell}
                     aria-invalid={invalid || undefined}
                     onChange={(event) => updateCell(index, event.target.value)}
-                    className="control"
+                    className="control tabular"
                   />
                 </div>
                 <Button

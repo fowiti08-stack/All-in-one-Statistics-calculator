@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Card } from '../components/Card'
+import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { useSession } from '../session/useSession'
 
@@ -19,21 +20,21 @@ export function GatedPage({ title, description }: GatedPageProps) {
   }
 
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="page-enter grid max-w-3xl gap-4">
       <PageHeader title={title} />
       <Card>
-        <div className="rounded-xl border border-dashed border-navy-600 bg-navy-950/50 px-4 py-5">
-          <p className="leading-6 text-mist-300">{description}</p>
-          <p className="mt-3 text-sm leading-6 text-mist-300">{sessionNote}</p>
-          {ready && !user ? (
-            <Link
-              to="/sign-in"
-              className="mt-4 inline-flex text-sm font-medium text-electric-300 hover:underline"
-            >
-              Open the sign-in screen
-            </Link>
-          ) : null}
-        </div>
+        <EmptyState
+          action={
+            ready && !user ? (
+              <Link to="/sign-in" className="inline-flex text-sm font-medium text-electric-300 hover:underline">
+                Open the sign-in screen
+              </Link>
+            ) : null
+          }
+        >
+          <p>{description}</p>
+          <p className="mt-3">{sessionNote}</p>
+        </EmptyState>
       </Card>
     </div>
   )

@@ -9,7 +9,7 @@ License: **GPL-3.0**. See `LICENSE`.
 ## What exists now
 
 - `legacy/statcalc/`: the original StatCalc C command-line tool, frozen. It still builds and its known-answer tests still run.
-- `frontend/`: React, TypeScript, Vite, and Tailwind CSS app shell with the planned navigation, dark navy and electric blue theme, working sign-in, registration, and recovery screens, a dashboard, and a local dataset editor.
+- `frontend/`: React, TypeScript, Vite, and Tailwind CSS workbench. Planned navigation is grouped, the theme is dark navy and electric blue, and the working screens are the dashboard, local dataset editor, sign-in, registration, and recovery.
 - `backend/`: FastAPI and SQLite. Routes include `GET /api/v1/health` and local account routes for register, sign-in, logout, current user, and one-time recovery.
 - Passwords and recovery codes are stored only as Argon2id hashes. The recovery code is shown once at registration.
 - The dataset editor accepts, pastes, edits, and removes numbers on the current screen. Scratch editing works while signed out. It does not compute official statistics in the browser.

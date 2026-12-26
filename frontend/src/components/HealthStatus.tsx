@@ -26,10 +26,10 @@ export const HealthStatus = memo(function HealthStatus() {
   }, [])
 
   return (
-    <p className="flex items-start gap-2 text-xs leading-5 text-mist-300">
+    <p className="flex items-center gap-2 whitespace-nowrap text-xs leading-5 text-mist-300">
       <span
         aria-hidden="true"
-        className={`mt-1 size-2 shrink-0 rounded-full ${
+        className={`size-2 shrink-0 rounded-full ${
           ok === null ? 'bg-mist-500' : ok ? 'bg-electric-400' : 'bg-danger'
         }`}
       />
