@@ -7,7 +7,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANT_CLASS: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-electric-500 text-white shadow-[0_10px_24px_-16px_rgb(59_134_255_/_0.95)] hover:bg-electric-400 disabled:bg-navy-600 disabled:text-mist-500 disabled:shadow-none',
+    'bg-electric-500 text-white shadow-[0_12px_28px_-16px_rgb(31_104_224_/_0.95)] hover:bg-electric-600 disabled:bg-navy-600 disabled:text-mist-500 disabled:shadow-none',
   secondary:
     'border border-navy-600 bg-navy-800 text-mist-100 hover:border-electric-400 hover:bg-navy-700 hover:text-white disabled:text-mist-500',
   ghost: 'text-electric-300 hover:bg-navy-800 hover:text-white disabled:text-mist-500',

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { registerAccount } from '../../api/auth'
+import { AuthLayout } from '../../components/AuthLayout'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
@@ -51,7 +52,7 @@ export function RegisterPage() {
 
   if (recoveryCode) {
     return (
-      <div className="mx-auto grid max-w-xl gap-4">
+      <AuthLayout>
         <PageHeader eyebrow="Account" title="Save your recovery code" />
         <StatusNotice tone="warning">{RECOVERY_CODE_ONCE}</StatusNotice>
         <Card>
@@ -66,12 +67,12 @@ export function RegisterPage() {
         <Link to="/" className="text-sm font-medium text-electric-300 hover:underline">
           Continue to the dashboard
         </Link>
-      </div>
+      </AuthLayout>
     )
   }
 
   return (
-    <div className="mx-auto grid max-w-xl gap-4">
+    <AuthLayout>
       <PageHeader eyebrow="Account" title="Register">
         <p className="text-sm leading-6">
           Registration creates a local account on this computer and shows a one-time recovery code.
@@ -112,6 +113,6 @@ export function RegisterPage() {
         </Link>
         .
       </p>
-    </div>
+    </AuthLayout>
   )
 }

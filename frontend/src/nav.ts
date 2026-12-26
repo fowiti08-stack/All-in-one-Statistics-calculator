@@ -3,6 +3,12 @@ export type NavItem = {
   label: string
 }
 
+export type NavGroup = {
+  id: string
+  label: string
+  items: NavItem[]
+}
+
 export const MAIN_NAV: NavItem[] = [
   { to: '/', label: 'Dashboard' },
   { to: '/descriptive', label: 'Descriptive Statistics' },
@@ -16,6 +22,39 @@ export const MAIN_NAV: NavItem[] = [
   { to: '/history', label: 'Calculation History' },
   { to: '/settings', label: 'Settings' },
   { to: '/about', label: 'About' },
+]
+
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    id: 'start',
+    label: 'Start',
+    items: MAIN_NAV.filter((item) => item.to === '/'),
+  },
+  {
+    id: 'analysis',
+    label: 'Analysis',
+    items: MAIN_NAV.filter((item) =>
+      [
+        '/descriptive',
+        '/grouped-data',
+        '/probability',
+        '/distributions',
+        '/hypothesis-testing',
+        '/correlation-regression',
+        '/visualization',
+      ].includes(item.to),
+    ),
+  },
+  {
+    id: 'library',
+    label: 'Library',
+    items: MAIN_NAV.filter((item) => ['/datasets', '/history'].includes(item.to)),
+  },
+  {
+    id: 'app',
+    label: 'App',
+    items: MAIN_NAV.filter((item) => ['/settings', '/about'].includes(item.to)),
+  },
 ]
 
 export const MODULE_PAGES: Record<string, { title: string; summary: string }> = {

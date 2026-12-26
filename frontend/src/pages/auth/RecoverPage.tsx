@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { recoverAccount } from '../../api/auth'
+import { AuthLayout } from '../../components/AuthLayout'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
@@ -48,7 +49,7 @@ export function RecoverPage() {
 
   if (recovered) {
     return (
-      <div className="mx-auto grid max-w-xl gap-4">
+      <AuthLayout>
         <PageHeader eyebrow="Account" title="Password updated" />
         <StatusNotice>
           The recovery code has been used and cannot be used again. Sign in with the new password.
@@ -56,12 +57,12 @@ export function RecoverPage() {
         <Link to="/sign-in" className="text-sm font-medium text-electric-300 hover:underline">
           Continue to sign in
         </Link>
-      </div>
+      </AuthLayout>
     )
   }
 
   return (
-    <div className="mx-auto grid max-w-xl gap-4">
+    <AuthLayout>
       <PageHeader eyebrow="Account" title="Recover account">
         <p className="text-sm leading-6">
           Recovery uses the username and the one-time code shown at registration. There is no email
@@ -108,6 +109,6 @@ export function RecoverPage() {
         </Link>
         .
       </p>
-    </div>
+    </AuthLayout>
   )
 }

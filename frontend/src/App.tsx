@@ -23,7 +23,7 @@ const SignInPage = lazy(() =>
 
 function App() {
   return (
-    <Suspense fallback={<p className="text-sm text-mist-300">Loading…</p>}>
+    <Suspense fallback={<p className="px-6 py-8 text-sm text-mist-300">Loading…</p>}>
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<DashboardPage />} />

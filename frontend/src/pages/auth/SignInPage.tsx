@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { signIn } from '../../api/auth'
+import { AuthLayout } from '../../components/AuthLayout'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Field } from '../../components/Field'
@@ -49,7 +50,7 @@ export function SignInPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-xl gap-4">
+    <AuthLayout>
       <PageHeader eyebrow="Account" title="Sign in" />
       <Card>
         <form className="grid gap-4" onSubmit={onSubmit} noValidate>
@@ -87,6 +88,6 @@ export function SignInPage() {
         </Link>
         .
       </p>
-    </div>
+    </AuthLayout>
   )
 }

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Card } from '../components/Card'
+import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { DatasetEditor } from '../features/dataset/DatasetEditor'
 import { MAIN_NAV } from '../nav'
+import { useSession } from '../session/useSession'
 
 const SHORTCUTS = MAIN_NAV.filter((item) => item.to !== '/' && item.to !== '/about')
 
@@ -25,7 +27,25 @@ const EMPTY_PANELS = [
   },
 ]
 
+const MODULE_PATHS = [
+  '/descriptive',
+  '/grouped-data',
+  '/probability',
+  '/distributions',
+  '/hypothesis-testing',
+  '/correlation-regression',
+  '/visualization',
+]
+
 export function DashboardPage() {
+  const { user, ready } = useSession()
+  let sessionLine = 'Checking the local session…'
+  if (ready && user) {
+    sessionLine = `Signed in as ${user.username}. Personal lists stay empty until storage is available.`
+  } else if (ready) {
+    sessionLine = 'Signed out. Scratch editing stays on this screen. Saving requires sign-in.'
+  }
+
   return (
     <div className="grid gap-6">
       <PageHeader eyebrow="Dashboard" title="Welcome to The Techies Stats Calc">
@@ -34,6 +54,26 @@ export function DashboardPage() {
           out. Official results will come from the local calculation engine, not from this page.
         </p>
       </PageHeader>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border border-navy-600/70 bg-navy-900/70 px-4 py-4">
+          <p className="eyebrow">Session</p>
+          <p className="mt-2 text-sm leading-6 text-mist-100">{sessionLine}</p>
+        </div>
+        <div className="rounded-2xl border border-navy-600/70 bg-navy-900/70 px-4 py-4">
+          <p className="eyebrow">Engine</p>
+          <p className="mt-2 text-sm leading-6 text-mist-100">
+            Official calculations are not available yet. This page does not compute results.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-navy-600/70 bg-navy-900/70 px-4 py-4">
+          <p className="eyebrow">Scratch</p>
+          <p className="mt-2 text-sm leading-6 text-mist-100">
+            Numbers stay on this screen. They are not stored and they are not turned into
+            statistics.
+          </p>
+        </div>
+      </div>
 
       <Card className="border-electric-500/40">
         <DatasetEditor headingId="quick-dataset" />
@@ -57,26 +97,16 @@ export function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         {EMPTY_PANELS.map((panel) => (
           <Card key={panel.title} title={panel.title}>
-            <div className="rounded-xl border border-dashed border-navy-600 bg-navy-950/50 px-4 py-4">
-              <p className="text-sm leading-6 text-mist-300">{panel.body}</p>
-            </div>
+            <EmptyState>
+              <p>{panel.body}</p>
+            </EmptyState>
           </Card>
         ))}
       </div>
 
       <Card title="Modules">
         <ul className="grid gap-3 md:grid-cols-2">
-          {MAIN_NAV.filter((item) =>
-            [
-              '/descriptive',
-              '/grouped-data',
-              '/probability',
-              '/distributions',
-              '/hypothesis-testing',
-              '/correlation-regression',
-              '/visualization',
-            ].includes(item.to),
-          ).map((item) => (
+          {MAIN_NAV.filter((item) => MODULE_PATHS.includes(item.to)).map((item) => (
             <li key={item.to} className="rounded-xl border border-navy-600 bg-navy-800/70 p-4">
               <h3 className="font-semibold tracking-tight text-white">{item.label}</h3>
               <p className="mt-2 text-sm leading-6 text-mist-300">

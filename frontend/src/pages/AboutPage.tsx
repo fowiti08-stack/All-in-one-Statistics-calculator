@@ -3,8 +3,10 @@ import { PageHeader } from '../components/PageHeader'
 
 export function AboutPage() {
   return (
-    <div className="grid max-w-3xl gap-4">
-      <PageHeader title="About" />
+    <div className="page-enter grid max-w-3xl gap-4">
+      <PageHeader eyebrow="App" title="About">
+        <p>Educational statistics software from The Techies. Explore. Build. Innovate.</p>
+      </PageHeader>
       <Card title="The Techies Stats Calc">
         <p className="leading-6 text-mist-300">
           Educational statistics software from The Techies. Slogan: Explore. Build. Innovate.
