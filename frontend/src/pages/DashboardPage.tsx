@@ -27,7 +27,7 @@ const EMPTY_PANELS = [
   },
 ]
 
-const MODULE_PATHS = [
+const MODULE_PATHS = new Set([
   '/descriptive',
   '/grouped-data',
   '/probability',
@@ -35,7 +35,7 @@ const MODULE_PATHS = [
   '/hypothesis-testing',
   '/correlation-regression',
   '/visualization',
-]
+])
 
 export function DashboardPage() {
   const { user, ready } = useSession()
@@ -106,7 +106,7 @@ export function DashboardPage() {
 
       <Card title="Modules">
         <ul className="grid gap-3 md:grid-cols-2">
-          {MAIN_NAV.filter((item) => MODULE_PATHS.includes(item.to)).map((item) => (
+          {MAIN_NAV.filter((item) => MODULE_PATHS.has(item.to)).map((item) => (
             <li key={item.to} className="rounded-xl border border-navy-600 bg-navy-800/70 p-4">
               <h3 className="font-semibold tracking-tight text-white">{item.label}</h3>
               <p className="mt-2 text-sm leading-6 text-mist-300">
